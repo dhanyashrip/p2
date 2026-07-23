@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer - Women Safety & Emergency Assistance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #e11d48;
+            --primary-light: #fb7185;
+            --primary-dark: #be123c;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+
+        #particles-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            padding: 0.75rem 2rem;
+            background: rgba(2, 6, 23, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--light);
+        }
+        .logo-icon {
+            width: 45px; height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 0 20px rgba(225, 29, 72, 0.4);
+        }
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--light), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--light); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--glass-border);
+            color: var(--light);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(225, 29, 72, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.4);
+        }
+        .btn-sos {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border-radius: 50px;
+            animation: pulse-sos 2s infinite;
+            box-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+        }
+        @keyframes pulse-sos {
+            0%, 100% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(220, 38, 38, 0.8), 0 0 60px rgba(220, 38, 38, 0.3); }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(225, 29, 72, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; left: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        .stat-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .phone-mockup {
+            width: 300px; height: 600px;
+            background: linear-gradient(180deg, #1e293b, #0f172a);
+            border-radius: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(225, 29, 72, 0.1);
+        }
+        .phone-notch {
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 120px; height: 25px;
+            background: #0f172a;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+        .phone-screen {
+            padding: 3rem 1.5rem 1.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .phone-header { margin-bottom: 2rem; }
+        .phone-header h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .phone-header p { font-size: 0.75rem; color: var(--gray); }
+        .sos-button-phone {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+            cursor: pointer;
+            animation: pulse-sos 2s infinite;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 40px rgba(220, 38, 38, 0.4);
+        }
+        .sos-button-phone i { font-size: 2.5rem; margin-bottom: 0.25rem; }
+        .sos-button-phone span { font-size: 1.2rem; font-weight: 700; }
+        .phone-info {
+            margin-top: auto;
+            padding: 1rem;
+            background: var(--glass);
+            border-radius: 15px;
+            width: 100%;
+        }
+        .phone-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+        }
+        .phone-info-item:last-child { margin-bottom: 0; }
+        .phone-info-item i { color: var(--primary-light); width: 16px; }
+
+        .floating-card {
+            position: absolute;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: float 4s ease-in-out infinite;
+        }
+        .floating-card.card-1 { top: 10%; right: -20px; animation-delay: 0s; }
+        .floating-card.card-2 { bottom: 20%; left: -30px; animation-delay: 1s; }
+        .floating-card.card-3 { top: 50%; right: -40px; animation-delay: 2s; }
+        .floating-card i { font-size: 1.5rem; color: var(--primary-light); }
+        .floating-card-text h4 { font-size: 0.85rem; margin-bottom: 0.1rem; }
+        .floating-card-text p { font-size: 0.7rem; color: var(--gray); margin: 0; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        section {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(225, 29, 72, 0.1);
+            border: 1px solid rgba(225, 29, 72, 0.3);
+            border-radius: 50px;
+            color: var(--primary-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        .features {
+            background: linear-gradient(180deg, transparent, rgba(124, 58, 237, 0.03), transparent);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .feature-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(225, 29, 72, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .feature-icon {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(124, 58, 237, 0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-light);
+            margin-bottom: 1.5rem;
+        }
+        .feature-card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .feature-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .how-it-works { background: var(--dark); }
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+        .step-number {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 30px rgba(225, 29, 72, 0.3);
+        }
+        .step-card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .step-card p { color: var(--gray); font-size: 0.95rem; }
+
+        .sos-section {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(124, 58, 237, 0.05));
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+        .sos-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .sos-section p {
+            color: var(--gray);
+            max-width: 500px;
+            margin: 0 auto 2.5rem;
+        }
+        .sos-big-button {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            border: 6px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            cursor: pointer;
+            animation: pulse-sos 2s infinite;
+            box-shadow: 0 0 60px rgba(220, 38, 38, 0.4);
+            transition: all 0.3s ease;
+        }
+        .sos-big-button:hover { transform: scale(1.05); }
+        .sos-big-button i { font-size: 3rem; margin-bottom: 0.5rem; }
+        .sos-big-button span { font-size: 1.5rem; font-weight: 800; }
+        .sos-features {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        .sos-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .sos-feature-item i { color: var(--primary-light); }
+
+        .dashboard-preview { background: var(--darker); }
+        .dashboard-container {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+        .dashboard-header {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .dashboard-dots { display: flex; gap: 0.5rem; }
+        .dashboard-dots span { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #22c55e; }
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 500px;
+        }
+        .dashboard-sidebar {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 1.5rem;
+            border-right: 1px solid var(--glass-border);
+        }
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .sidebar-item:hover, .sidebar-item.active {
+            background: rgba(225, 29, 72, 0.1);
+            color: var(--light);
+        }
+        .sidebar-item.active { border-left: 3px solid var(--primary); }
+        .dashboard-main {
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .dash-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+        .dash-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .dash-card-header h4 { font-size: 0.9rem; color: var(--gray); }
+        .dash-card-value { font-size: 2rem; font-weight: 700; color: var(--light); }
+        .dash-card-sub { font-size: 0.8rem; color: var(--gray); margin-top: 0.5rem; }
+        .trend-up { color: #22c55e; }
+        .trend-down { color: #ef4444; }
+        .dash-chart {
+            grid-column: span 2;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            padding-top: 1rem;
+        }
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--primary), var(--primary-light));
+            border-radius: 6px 6px 0 0;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+        .chart-bar:hover { opacity: 1; }
+
+        .testimonials {
+            background: linear-gradient(180deg, transparent, rgba(225, 29, 72, 0.03), transparent);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        .testimonial-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem; right: 1.5rem;
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #cbd5e1;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .author-avatar {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .author-info h4 { font-size: 1rem; margin-bottom: 0.2rem; }
+        .author-info p { font-size: 0.85rem; color: var(--gray); margin: 0; }
+        .stars {
+            color: var(--accent);
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .stats-section {
+            background: var(--dark);
+            padding: 4rem 2rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        .stat-box i {
+            font-size: 2rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+        .stat-box h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 0.5rem;
+        }
+        .stat-box p { color: var(--gray); font-size: 0.9rem; }
+
+        .cta-section {
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.1), rgba(124, 58, 237, 0.1));
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-section p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            background: var(--darker);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand p {
+            color: var(--gray);
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .social-links { display: flex; gap: 1rem; }
+        .social-links a {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .footer-links h4 {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover { color: var(--primary-light); }
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-bottom p { color: var(--gray); font-size: 0.85rem; }
+        .footer-bottom-links { display: flex; gap: 2rem; }
+        .footer-bottom-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+        .footer-bottom-links a:hover { color: var(--primary-light); }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: modalIn 0.4s ease;
+        }
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-icon {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            animation: pulse-sos 2s infinite;
+        }
+        .modal-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #ef4444;
+        }
+        .modal-content p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .modal-btn {
+            padding: 1rem;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+        }
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+        }
+        .modal-btn-secondary {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--light);
+        }
+        .modal-btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+        .modal-close {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .modal-close:hover { color: var(--light); }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-dark); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-content p { margin: 0 auto 2rem; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-visual { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .dashboard-content { grid-template-columns: 1fr; }
+            .dashboard-sidebar { display: none; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-header h2 { font-size: 2rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .sos-features { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-shield-heart"></i></div>
+                <span class="logo-text">SafeHer</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-outline">Log In</a>
+                <a href="#" class="btn btn-primary">Get Started</a>
+                <button class="btn btn-sos" onclick="openSOSModal()">
+                    <i class="fas fa-bell"></i> SOS
+                </button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Your Safety,<br><span>Our Priority</span></h1>
+                <p>Instant emergency assistance at your fingertips. Connect with verified volunteers, support teams, and authorities in seconds. Because every woman deserves to feel safe, anywhere, anytime.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary"><i class="fas fa-download"></i> Download App</a>
+                    <a href="#how-it-works" class="btn btn-outline"><i class="fas fa-play-circle"></i> How It Works</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>50K+</h3><p>Active Users</p></div>
+                    <div class="stat-item"><h3>2.3s</h3><p>Avg Response</p></div>
+                    <div class="stat-item"><h3>12K+</h3><p>Volunteers</p></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="phone-header">
+                            <h3>SafeHer</h3>
+                            <p>Your Safety Companion</p>
+                        </div>
+                        <div class="sos-button-phone" onclick="openSOSModal()">
+                            <i class="fas fa-bell"></i>
+                            <span>SOS</span>
+                        </div>
+                        <div class="phone-info">
+                            <div class="phone-info-item"><i class="fas fa-location-dot"></i><span>Live Location Sharing</span></div>
+                            <div class="phone-info-item"><i class="fas fa-users"></i><span>3 Nearby Volunteers</span></div>
+                            <div class="phone-info-item"><i class="fas fa-shield-check"></i><span>Status: Protected</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-card card-1">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="floating-card-text"><h4>Help Sent</h4><p>Volunteer responding</p></div>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="floating-card-text"><h4>Location Shared</h4><p>Real-time tracking active</p></div>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-clock"></i>
+                    <div class="floating-card-text"><h4>ETA: 3 mins</h4><p>Responder arriving soon</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Features</span>
+                <h2>Everything You Need to Stay Safe</h2>
+                <p>Comprehensive safety features designed with women's security in mind. From one-click SOS to real-time tracking, we've got you covered.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <h3>One-Click SOS</h3>
+                    <p>Instantly alert nearby volunteers, support teams, and your emergency contacts with a single tap. No complicated steps during critical moments.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-location-dot"></i></div>
+                    <h3>Live Location Sharing</h3>
+                    <p>Share your real-time location with responders and trusted contacts. GPS tracking ensures help finds you quickly and accurately.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h3>Verified Volunteer Network</h3>
+                    <p>Connect with a trusted community of verified volunteers and support teams who are ready to help in your area.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Safe Zone Mapping</h3>
+                    <p>View nearby safe zones, police stations, and verified safe locations on an interactive map. Plan your routes with confidence.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-address-book"></i></div>
+                    <h3>Emergency Contacts</h3>
+                    <p>Add and manage your trusted emergency contacts. They'll be notified instantly when you trigger an SOS alert.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-clock-rotate-left"></i></div>
+                    <h3>Alert History</h3>
+                    <p>Access your complete emergency alert history with timestamps, locations, and response details for your records.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Process</span>
+                <h2>How SafeHer Works</h2>
+                <p>Getting help is simple and fast. Follow these easy steps to ensure your safety.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Register & Setup</h3>
+                    <p>Create your safety profile, add emergency contacts, and set up your preferences in just a few minutes.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">2</div>
+                    <h3>Tap SOS Button</h3>
+                    <p>In an emergency, press the SOS button. Your location and alert are instantly shared with nearby responders.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Help Arrives</h3>
+                    <p>Verified volunteers and support teams receive your alert and navigate to your location in real-time.</p>
+                </div>
+                <div class="step-card fade-in">
+                    <div class="step-number">4</div>
+                    <h3>Stay Safe</h3>
+                    <p>Track responder arrival, communicate through the app, and get the assistance you need when you need it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sos-section">
+        <div class="section-container">
+            <h2 class="fade-in">Need Help Right Now?</h2>
+            <p class="fade-in">Press the SOS button below to instantly alert nearby volunteers and your emergency contacts with your live location.</p>
+            <div class="sos-big-button fade-in" onclick="openSOSModal()">
+                <i class="fas fa-bell"></i>
+                <span>SOS</span>
+            </div>
+            <div class="sos-features fade-in">
+                <div class="sos-feature-item"><i class="fas fa-bolt"></i><span>Instant Alert</span></div>
+                <div class="sos-feature-item"><i class="fas fa-location-crosshairs"></i><span>Live Location</span></div>
+                <div class="sos-feature-item"><i class="fas fa-user-shield"></i><span>Verified Responders</span></div>
+                <div class="sos-feature-item"><i class="fas fa-eye"></i><span>Real-time Tracking</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-preview" id="dashboard">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Admin Dashboard</span>
+                <h2>Powerful Dashboard for Admins</h2>
+                <p>Monitor emergencies, manage volunteers, and generate comprehensive reports all in one place.</p>
+            </div>
+            <div class="dashboard-container fade-in">
+                <div class="dashboard-header">
+                    <div class="dashboard-dots">
+                        <span class="dot-red"></span>
+                        <span class="dot-yellow"></span>
+                        <span class="dot-green"></span>
+                    </div>
+                    <span style="color: var(--gray); font-size: 0.85rem;">SafeHer Admin Dashboard</span>
+                </div>
+                <div class="dashboard-content">
+                    <div class="dashboard-sidebar">
+                        <div class="sidebar-item active"><i class="fas fa-chart-line"></i><span>Overview</span></div>
+                        <div class="sidebar-item"><i class="fas fa-bell"></i><span>Emergency Alerts</span></div>
+                        <div class="sidebar-item"><i class="fas fa-users"></i><span>Volunteers</span></div>
+                        <div class="sidebar-item"><i class="fas fa-user-group"></i><span>Users</span></div>
+                        <div class="sidebar-item"><i class="fas fa-map"></i><span>Safety Zones</span></div>
+                        <div class="sidebar-item"><i class="fas fa-file-lines"></i><span>Reports</span></div>
+                        <div class="sidebar-item"><i class="fas fa-gear"></i><span>Settings</span></div>
+                    </div>
+                    <div class="dashboard-main">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4>Total Users</h4>
+                                <i class="fas fa-users" style="color: var(--primary-light);"></i>
+                            </div>
+                            <div class="dash-card-value">52,847</div>
+                            <div class="dash-card-sub"><span class="trend-up">+12.5%</span> from last month</div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4>Emergency Alerts</h4>
+                                <i class="fas fa-bell" style="color: #ef4444;"></i>
+                            </div>
+                            <div class="dash-card-value">1,234</div>
+                            <div class="dash-card-sub"><span class="trend-down">-5.2%</span> from last month</div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4>Avg Response Time</h4>
+                                <i class="fas fa-clock" style="color: var(--accent);"></i>
+                            </div>
+                            <div class="dash-card-value">2.3s</div>
+                            <div class="dash-card-sub"><span class="trend-up">-0.8s</span> improvement</div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h4>Success Rate</h4>
+                                <i class="fas fa-check-circle" style="color: #22c55e;"></i>
+                            </div>
+                            <div class="dash-card-value">98.7%</div>
+                            <div class="dash-card-sub"><span class="trend-up">+2.1%</span> from last month</div>
+                        </div>
+                        <div class="dash-card" style="grid-column: span 2;">
+                            <div class="dash-card-header">
+                                <h4>Monthly Alert Trends</h4>
+                                <i class="fas fa-chart-bar" style="color: var(--primary-light);"></i>
+                            </div>
+                            <div class="dash-chart">
+                                <div class="chart-bar" style="height: 40%;"></div>
+                                <div class="chart-bar" style="height: 55%;"></div>
+                                <div class="chart-bar" style="height: 45%;"></div>
+                                <div class="chart-bar" style="height: 70%;"></div>
+                                <div class="chart-bar" style="height: 60%;"></div>
+                                <div class="chart-bar" style="height: 80%;"></div>
+                                <div class="chart-bar" style="height: 65%;"></div>
+                                <div class="chart-bar" style="height: 90%;"></div>
+                                <div class="chart-bar" style="height: 75%;"></div>
+                                <div class="chart-bar" style="height: 85%;"></div>
+                                <div class="chart-bar" style="height: 70%;"></div>
+                                <div class="chart-bar" style="height: 95%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-box fade-in">
+                <i class="fas fa-users"></i>
+                <h3>50K+</h3>
+                <p>Registered Users</p>
+            </div>
+            <div class="stat-box fade-in">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>12K+</h3>
+                <p>Verified Volunteers</p>
+            </div>
+            <div class="stat-box fade-in">
+                <i class="fas fa-bell"></i>
+                <h3>5K+</h3>
+                <p>Emergencies Handled</p>
+            </div>
+            <div class="stat-box fade-in">
+                <i class="fas fa-city"></i>
+                <h3>25+</h3>
+                <p>Cities Covered</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Testimonials</span>
+                <h2>What Our Users Say</h2>
+                <p>Real stories from women who have used SafeHer to stay safe and secure.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">"SafeHer gave me peace of mind when I was walking home late at night. The SOS feature is incredibly fast, and knowing that verified volunteers are nearby makes all the difference."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SP</div>
+                        <div class="author-info">
+                            <h4>Sarah Patel</h4>
+                            <p>Software Engineer, Mumbai</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">"As a volunteer responder, SafeHer makes it easy to help others in my community. The real-time location tracking and incident details help me respond quickly and effectively."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RK</div>
+                        <div class="author-info">
+                            <h4>Rahul Kumar</h4>
+                            <p>Verified Volunteer, Delhi</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">"The admin dashboard is incredibly powerful. I can monitor all emergency alerts, verify new volunteers, and generate detailed reports. It's exactly what we needed for our safety initiative."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AM</div>
+                        <div class="author-info">
+                            <h4>Anita Menon</h4>
+                            <p>Safety Coordinator, Bangalore</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="section-container">
+            <h2 class="fade-in">Join the SafeHer Community</h2>
+            <p class="fade-in">Be part of a growing network of women and volunteers committed to safety. Register today and take the first step towards a safer tomorrow.</p>
+            <div class="fade-in">
+                <a href="#" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                    <i class="fas fa-rocket"></i> Get Started Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><i class="fas fa-shield-heart"></i></div>
+                    <span class="logo-text">SafeHer</span>
+                </a>
+                <p>Empowering women with instant emergency assistance, real-time location sharing, and a trusted network of verified volunteers. Your safety is our mission.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#">Mobile App</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety Tips</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2026 SafeHer. All rights reserved. Built with care for women's safety.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="sosModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSOSModal()"><i class="fas fa-xmark"></i></button>
+            <div class="modal-icon"><i class="fas fa-bell"></i></div>
+            <h2>Emergency SOS</h2>
+            <p>This will immediately alert nearby volunteers, support teams, and your emergency contacts with your live location. Only use in genuine emergencies.</p>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-primary" onclick="triggerSOS()">
+                    <i class="fas fa-paper-plane"></i> Send Emergency Alert
+                </button>
+                <button class="modal-btn modal-btn-secondary" onclick="closeSOSModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSuccessModal()"><i class="fas fa-xmark"></i></button>
+            <div class="modal-icon" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 style="color: #22c55e;">Alert Sent Successfully!</h2>
+            <p>Your emergency alert has been sent to nearby volunteers and your emergency contacts. Help is on the way. Stay calm and stay safe.</p>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-secondary" onclick="closeSuccessModal()">
+                    <i class="fas fa-location-dot"></i> Track Response
+                </button>
+                <button class="modal-btn modal-btn-secondary" onclick="closeSuccessModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== PARTICLES BACKGROUND =====
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(225, 29, 72, ' + this.opacity + ')';
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(window.innerWidth / 10, 100);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            particles.forEach((a, i) => {
+                particles.slice(i + 1).forEach(b => {
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.strokeStyle = 'rgba(225, 29, 72, ' + (0.1 * (1 - distance / 100)) + ')';
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                });
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== SCROLL ANIMATIONS =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ===== SOS MODAL =====
+        function openSOSModal() {
+            document.getElementById('sosModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSOSModal() {
+            document.getElementById('sosModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function triggerSOS() {
+            closeSOSModal();
+            setTimeout(() => {
+                document.getElementById('successModal').classList.add('active');
+            }, 300);
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // ===== MOBILE MENU =====
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'rgba(2, 6, 23, 0.95)';
+            navLinks.style.padding = '1.5rem';
+            navLinks.style.gap = '1rem';
+            navLinks.style.backdropFilter = 'blur(20px)';
+            navLinks.style.borderBottom = '1px solid var(--glass-border)';
+        }
+
+        // ===== STAT COUNTER ANIMATION =====
+        function animateValue(element, start, end, duration, suffix) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    const h3 = entry.target.querySelector('h3');
+                    if (h3) {
+                        const text = h3.textContent;
+                        const num = parseInt(text.replace(/[^0-9]/g, ''));
+                        const suffix = text.replace(/[0-9]/g, '');
+                        animateValue(h3, 0, num, 2000, suffix);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-box').forEach(el => statsObserver.observe(el));
+    </script>
+</body>
+</html>
