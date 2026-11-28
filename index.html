@@ -1529,7 +1529,7 @@
 
 <script>
 /* Local prototype layer: browser localStorage only; no remote server, SMS gateway, or dispatch integration. */
-(()=>{'use strict';const KEY='safeher_demo_v1',fresh=()=>({profile:{},contacts:[],alerts:[],incidents:[],journey:null}),load=()=>{try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return fresh()}},db=load();let watch=null;
+(()=>{'use strict';const KEY='SheShield_demo_v1',fresh=()=>({profile:{},contacts:[],alerts:[],incidents:[],journey:null}),load=()=>{try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return fresh()}},db=load();let watch=null;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db)),id=p=>p+'-'+Date.now().toString(36),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=s=>new Date(s).toLocaleString(),$=id=>document.getElementById(id),main=()=>$('workspaceMain');
 window.SafeHerStore={createAlert(location){const a={id:id('SH'),createdAt:new Date().toISOString(),status:'ACTIVE',location};db.alerts.unshift(a);save();return a},startTracking(aid){if(!navigator.geolocation||watch!==null)return;watch=navigator.geolocation.watchPosition(p=>{let a=db.alerts.find(x=>x.id===aid);if(a){a.location={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy};save()}},e=>console.warn(e.message),{enableHighAccuracy:true,maximumAge:5000})}};
 window.openWorkspace=v=>{$('workspaceOverlay').classList.add('active');document.body.style.overflow='hidden';render(v||'profile')};window.closeWorkspace=()=>{$('workspaceOverlay').classList.remove('active');document.body.style.overflow=''};window.showWorkspaceView=render;
