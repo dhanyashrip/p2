@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Safeher - Women Safety & Emergency Assistance</title>
+    <title>SafeHer - Women Safety & Emergency Assistance</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -1453,62 +1453,15 @@
             document.body.style.overflow = '';
         }
 
-       
-   
-
-async function triggerSOS() {
-    let coords = null;
-
-    try {
-        if (navigator.geolocation) {
-            const pos = await new Promise((resolve, reject) => {
-                navigator.geolocation.getCurrentPosition(
-                    resolve,
-                    reject,
-                    {
-                        enableHighAccuracy: true,
-                        timeout: 10000,
-                        maximumAge: 0
-                    }
-                );
-            });
-
-            coords = {
-                lat: pos.coords.latitude,
-                lon: pos.coords.longitude
-            };
+        async function triggerSOS() {
+            let coords=null;
+            try { if(navigator.geolocation) { const pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,timeout:12000})); coords={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy}; } } catch(e) { console.warn('GPS unavailable',e.message); }
+            const record=SafeHerStore.createAlert(coords); closeSOSModal();
+            document.getElementById('successTitle').textContent='Emergency Record Created';
+            document.getElementById('successMessage').textContent='Record '+record.id+' saved on this device. '+(coords?'GPS coordinates captured. ':'GPS unavailable. ')+'This demo has not sent SMS or contacted responders.';
+            document.getElementById('successModal').classList.add('active');
+            if(coords) SafeHerStore.startTracking(record.id);
         }
-    } catch (error) {
-        console.warn("Location unavailable:", error.message);
-    }
-
-  
-
-    // Create and save emergency record
-    const record = SafeHerStore.createAlert(coords);
-
-    // Start GPS tracking when permission is available
-    if (coords) {
-        SafeHerStore.startTracking(record.id);
-    }
-
-    closeSOSModal();
-
-    // Prepare SMS for the first saved emergency contact
-    shareAlert(record.id);
-}
-
-
-    // Generate Google Maps location link
-    const mapLink = coords
-        ? `https://www.google.com/maps?q=${coords.lat},${coords.lon}`
-        : "Location unavailable";
-
-   
-
-    // Display the Google Maps link in console for testing
-    console.log('Emergency location:', mapLink);
-}
 
         function closeSuccessModal() {
             document.getElementById('successModal').classList.remove('active');
@@ -1595,40 +1548,6 @@ window.removeContact=x=>{db.contacts=db.contacts.filter(c=>c.id!==x);save();rend
 $('workspaceOverlay').addEventListener('click',e=>{if(e.target.id==='workspaceOverlay')closeWorkspace()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorkspace()});
 // Existing dashboard sidebar controls now open the corresponding local prototype views.
 document.querySelectorAll('.dashboard-sidebar .sidebar-item').forEach((el,i)=>el.addEventListener('click',()=>openWorkspace(['admin','history','admin','admin','zones','history','admin'][i]||'admin')));
-      window.shareAlert = x => {
-    const alertRecord = db.alerts.find(a => a.id === x);
-
-    if (!alertRecord) {
-        alert("Emergency record not found.");
-        return;
-    }
-
-    if (!db.contacts.length) {
-        alert("Please add an emergency contact first.");
-        window.openWorkspace("contacts");
-        return;
-    }
-
-    const contact = db.contacts[0];
-    const phone = String(contact.phone || "").replace(/[^\d+]/g, "");
-
-    const mapLink = alertRecord.location
-        ? `https://www.google.com/maps?q=${alertRecord.location.lat},${alertRecord.location.lon}`
-        : "Location unavailable";
-
-    const userName = db.profile.name || "SheShield User";
-
-    const message =
-        `EMERGENCY ALERT! ${userName} needs immediate help. ` +
-        `Location: ${mapLink}. Please contact immediately.`;
-
-    const separator = /iPad|iPhone|iPod/.test(navigator.userAgent)
-        ? "&"
-        : "?";
-
-    window.location.href =
-        `sms:${phone}${separator}body=${encodeURIComponent(message)}`;
-};
 })();
 </script>
 
