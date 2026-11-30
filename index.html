@@ -1453,23 +1453,48 @@
             document.body.style.overflow = '';
         }
 
-       async function triggerSOS() {
+       
+   
+async function triggerSOS() {
     let coords = null;
 
     try {
         if (navigator.geolocation) {
-            const pos = await new Promise((ok, no) =>
-                navigator.geolocation.getCurrentPosition(ok, no)
-            );
+            const pos = await new Promise((resolve, reject) => {
+                navigator.geolocation.getCurrentPosition(
+                    resolve,
+                    reject,
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 0
+                    }
+                );
+            });
 
             coords = {
                 lat: pos.coords.latitude,
                 lon: pos.coords.longitude
             };
         }
-    } catch (e) {
-        console.log('Location error:', e);
+    } catch (error) {
+        console.warn("Location unavailable:", error.message);
     }
+
+    // Create and save emergency record
+    const record = SafeHerStore.createAlert(coords);
+
+    // Start GPS tracking when permission is available
+    if (coords) {
+        SafeHerStore.startTracking(record.id);
+    }
+
+    closeSOSModal();
+
+    // Prepare SMS for the first saved emergency contact
+    shareAlert(record.id);
+}
+
 
     // Generate Google Maps location link
     const mapLink = coords
@@ -1583,6 +1608,40 @@ window.removeContact=x=>{db.contacts=db.contacts.filter(c=>c.id!==x);save();rend
 $('workspaceOverlay').addEventListener('click',e=>{if(e.target.id==='workspaceOverlay')closeWorkspace()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorkspace()});
 // Existing dashboard sidebar controls now open the corresponding local prototype views.
 document.querySelectorAll('.dashboard-sidebar .sidebar-item').forEach((el,i)=>el.addEventListener('click',()=>openWorkspace(['admin','history','admin','admin','zones','history','admin'][i]||'admin')));
+      window.shareAlert = x => {
+    const alertRecord = db.alerts.find(a => a.id === x);
+
+    if (!alertRecord) {
+        alert("Emergency record not found.");
+        return;
+    }
+
+    if (!db.contacts.length) {
+        alert("Please add an emergency contact first.");
+        window.openWorkspace("contacts");
+        return;
+    }
+
+    const contact = db.contacts[0];
+    const phone = String(contact.phone || "").replace(/[^\d+]/g, "");
+
+    const mapLink = alertRecord.location
+        ? `https://www.google.com/maps?q=${alertRecord.location.lat},${alertRecord.location.lon}`
+        : "Location unavailable";
+
+    const userName = db.profile.name || "SheShield User";
+
+    const message =
+        `EMERGENCY ALERT! ${userName} needs immediate help. ` +
+        `Location: ${mapLink}. Please contact immediately.`;
+
+    const separator = /iPad|iPhone|iPod/.test(navigator.userAgent)
+        ? "&"
+        : "?";
+
+    window.location.href =
+        `sms:${phone}${separator}body=${encodeURIComponent(message)}`;
+};
 })();
 </script>
 
