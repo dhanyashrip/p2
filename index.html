@@ -1482,19 +1482,7 @@ async function triggerSOS() {
         console.warn("Location unavailable:", error.message);
     }
 
-    // Save emergency record
-    const record = SafeHerStore.createAlert(coords);
-
-    // Start GPS tracking
-    if (coords) {
-        SafeHerStore.startTracking(record.id);
-    }
-
-    closeSOSModal();
-
-    // Open SMS composer for the first trusted contact
-    shareAlert(record.id);
-}
+  
 
     // Create and save emergency record
     const record = SafeHerStore.createAlert(coords);
@@ -1516,23 +1504,7 @@ async function triggerSOS() {
         ? `https://www.google.com/maps?q=${coords.lat},${coords.lon}`
         : "Location unavailable";
 
-    // Save emergency record
-    const record = SafeHerStore.createAlert(coords);
-    closeSOSModal();
-
-    document.getElementById('successTitle').textContent =
-        'Emergency Record Created';
-
-    document.getElementById('successMessage').textContent =
-        'Record ' + record.id +
-        ' saved on this device. ' +
-        (coords ? 'GPS coordinates captured.' : 'GPS coordinates unavailable.');
-
-    document.getElementById('successModal').classList.add('active');
-
-    if (coords) {
-        SafeHerStore.startTracking(record.id);
-    }
+   
 
     // Display the Google Maps link in console for testing
     console.log('Emergency location:', mapLink);
